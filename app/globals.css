@@ -705,3 +705,13 @@ body {
     color: #555 !important;
   }
 }
+
+/* Horizontal tracks that scroll by swipe, trackpad and their own arrow
+   buttons; the bar itself would only add a grey line under the cards. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
