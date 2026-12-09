@@ -1,11 +1,11 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { HiOutlineMail } from "react-icons/hi";
+import { HiOutlineCalendar, HiOutlineMail } from "react-icons/hi";
 import { SiGithub } from "react-icons/si";
 import { FaLinkedin } from "react-icons/fa";
 import StackScene from "./StackScene";
-import useCopyEmail, { EMAIL } from "./useCopyEmail";
+import useCopyEmail, { BOOKING_URL, EMAIL } from "./useCopyEmail";
 
 const FULL_NAME = "Soumil Roy";
 
@@ -66,11 +66,21 @@ function StatusCard() {
       </div>
 
       <div className="flex flex-wrap items-center gap-2.5">
+        <a
+          href={BOOKING_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex h-10 w-full items-center justify-center gap-2.5 rounded-md bg-[var(--accent)] px-4 text-sm font-medium text-[var(--bg)] transition-colors hover:bg-[var(--accent-hi)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)] sm:w-auto"
+        >
+          <HiOutlineCalendar aria-hidden="true" className="size-4 shrink-0" />
+          Book a 30-min call
+          <span className="sr-only"> (opens in a new tab)</span>
+        </a>
         <button
           type="button"
           onClick={copyEmail}
           aria-label={copied ? "Email copied to clipboard" : "Copy email address"}
-          className="flex h-10 w-full items-center justify-center gap-2.5 rounded-md bg-[var(--accent)] px-4 text-sm font-medium text-[var(--bg)] transition-colors hover:bg-[var(--accent-hi)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)] sm:w-auto"
+          className="flex h-10 items-center justify-center gap-2.5 rounded-md border border-[var(--line)] px-4 text-sm text-[var(--text)] transition-colors hover:border-[var(--accent-ring)] hover:text-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]"
         >
           <HiOutlineMail aria-hidden="true" className="size-4 shrink-0" />
           {/* Fixed width so the button does not jump when the label swaps. */}
