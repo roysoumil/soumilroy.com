@@ -51,7 +51,7 @@ function StatusCard() {
           Taking on freelance and consulting work.
         </p>
         <p className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm font-medium text-[var(--text-3)]">
-          <span role="status" aria-label={isOffline ? "Offline" : "Available"} className="relative flex size-2">
+          <span role="status" aria-label={isOffline ? "Night time in India" : "Online now"} className="relative flex size-2">
             {!isOffline && (
               <span aria-hidden="true" className="absolute inline-flex size-full animate-ping rounded-full bg-[var(--status)] opacity-60" />
             )}
@@ -60,7 +60,7 @@ function StatusCard() {
               className={`relative inline-flex size-2 rounded-full ${isOffline ? "bg-[var(--text-3)]" : "bg-[var(--status)]"}`}
             />
           </span>
-          {isOffline ? "Offline, back at 09:00 IST" : "Online now"}
+          {isOffline ? "Night time in India" : "Online now"}
           <span className="font-mono text-[12px] font-normal tabular-nums">{time ? `${time} IST` : "~/now"}</span>
         </p>
       </div>
@@ -97,6 +97,8 @@ function StatusCard() {
           <FaLinkedin aria-hidden="true" className="size-4" />
         </a>
       </div>
+
+      <p className="text-[13px] font-medium text-[var(--text-3)]">I reply to every message.</p>
     </div>
   );
 }
