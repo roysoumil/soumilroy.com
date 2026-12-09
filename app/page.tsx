@@ -148,12 +148,12 @@ export default function Home() {
       <section id="work" className="relative px-6 py-12 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
         <div aria-hidden="true" className="section-bg is-dots" />
         <div className="relative mx-auto max-w-7xl">
-          <header className="fade-in-block [animation-delay:1000ms] mb-10 flex items-baseline justify-between gap-4">
+          <header className="fade-in-block [animation-delay:1000ms] mb-10 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
             <h2 className="text-balance font-display text-[clamp(1.4rem,2.6vw,1.8rem)] font-normal text-[var(--text)]">
               Recent work
             </h2>
-            <span className="font-mono text-[12px] lowercase tabular-nums text-[var(--text-3)]">
-              {WORK.length.toString().padStart(2, "0")} live
+            <span className="font-mono text-[12px] lowercase text-[var(--text-3)]">
+              live sites, open in a new tab
             </span>
           </header>
           <div className="grid gap-5 sm:gap-6">
