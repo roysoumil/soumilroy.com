@@ -19,31 +19,28 @@ export type WorkItem = {
   shot: StaticImageData;
 };
 
-// A small copy of the hero stack with the project's layers lit. Drawn by the
+// A small copy of the hero stack with the project's layers lit, sized to
+// sit beside the tags and caption rather than under them. Drawn by the
 // .mini-* rules in globals.css; it fans open when the card is hovered.
 function MiniStack({ layers }: { layers: string[] }) {
-  const lit = LAYER_NAMES.filter((name) => layers.includes(name));
-  const caption = lit.length === LAYER_NAMES.length ? "Every layer of the stack" : lit.join(", ");
-
   return (
-    <div className="flex items-center gap-4">
-      <div className="mini-stack" aria-hidden="true">
-        <div className="mini-stage">
-          {LAYER_NAMES.map((name, idx) => (
-            <span
-              key={name}
-              className={`mini-plate ${layers.includes(name) ? "is-lit" : ""}`}
-              style={{ "--level": LAYER_NAMES.length - 1 - idx } as CSSProperties}
-            />
-          ))}
-        </div>
+    <div className="mini-stack" aria-hidden="true">
+      <div className="mini-stage">
+        {LAYER_NAMES.map((name, idx) => (
+          <span
+            key={name}
+            className={`mini-plate ${layers.includes(name) ? "is-lit" : ""}`}
+            style={{ "--level": LAYER_NAMES.length - 1 - idx } as CSSProperties}
+          />
+        ))}
       </div>
-      <p className="text-[13px] font-medium leading-snug text-[var(--text-3)]">
-        <span className="sr-only">Covers: </span>
-        {caption}
-      </p>
     </div>
   );
+}
+
+function layerCaption(layers: string[]) {
+  const lit = LAYER_NAMES.filter((name) => layers.includes(name));
+  return lit.length === LAYER_NAMES.length ? "Every layer of the stack" : lit.join(", ");
 }
 
 export default function WorkCard({ item, index }: { item: WorkItem; index: number }) {
@@ -69,7 +66,7 @@ export default function WorkCard({ item, index }: { item: WorkItem; index: numbe
         </span>
       </div>
 
-      <div className="mt-4 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,46%)] lg:items-center lg:gap-14">
+      <div className="mt-4 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,46%)] lg:items-start lg:gap-14">
         <div>
           <p className="max-w-[58ch] text-pretty text-[1.05rem] leading-[1.6] text-[var(--text-2)]">{item.description}</p>
 
@@ -82,16 +79,21 @@ export default function WorkCard({ item, index }: { item: WorkItem; index: numbe
             ))}
           </ul>
 
-          <ul className="mt-6 flex flex-wrap gap-2 font-mono text-[12px] lowercase text-[var(--text-2)]">
-            {item.tags.map((tag) => (
-              <li key={tag} className="rounded-full border border-[var(--line)] px-2.5 py-0.5">
-                {tag}
-              </li>
-            ))}
-          </ul>
-
-          <div className="mt-6">
+          <div className="mt-6 flex items-center gap-4">
             <MiniStack layers={item.layers} />
+            <div className="min-w-0">
+              <ul className="flex flex-wrap gap-2 font-mono text-[12px] lowercase text-[var(--text-2)]">
+                {item.tags.map((tag) => (
+                  <li key={tag} className="rounded-full border border-[var(--line)] px-2.5 py-0.5">
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-2.5 text-[13px] font-medium leading-snug text-[var(--text-3)]">
+                <span className="sr-only">Covers: </span>
+                {layerCaption(item.layers)}
+              </p>
+            </div>
           </div>
         </div>
 
