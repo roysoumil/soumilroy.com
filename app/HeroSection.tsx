@@ -47,10 +47,10 @@ function StatusCard() {
   return (
     <div id="contact" className="fade-in-block [animation-delay:650ms] mt-8 flex flex-col gap-4">
       <div>
-        <p className="text-balance font-display text-[clamp(1.05rem,1.4vw,1.25rem)] font-light leading-tight tracking-[-0.03em] text-[var(--text)]">
+        <p className="text-balance font-display text-[clamp(1.05rem,1.4vw,1.25rem)] font-light leading-tight text-[var(--text)]">
           Taking on freelance and consulting work.
         </p>
-        <p className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-[var(--text-3)]">
+        <p className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm font-medium text-[var(--text-3)]">
           <span role="status" aria-label={isOffline ? "Offline" : "Available"} className="relative flex size-2">
             {!isOffline && (
               <span aria-hidden="true" className="absolute inline-flex size-full animate-ping rounded-full bg-[var(--status)] opacity-60" />
@@ -61,7 +61,7 @@ function StatusCard() {
             />
           </span>
           {isOffline ? "Offline, back at 09:00 IST" : "Online now"}
-          <span className="font-mono text-[12px] tabular-nums">{time ? `${time} IST` : "~/now"}</span>
+          <span className="font-mono text-[12px] font-normal tabular-nums">{time ? `${time} IST` : "~/now"}</span>
         </p>
       </div>
 
@@ -214,14 +214,14 @@ export default function HeroSection() {
               {/* The name stays the page's h1 (it is what people search
                   for) even though the statement below is set larger. */}
               <div className="fade-in-block [animation-delay:150ms] flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[0.95rem] text-[var(--text-2)]">
-                <h1 className="font-display text-[1.08rem] font-normal tracking-[-0.02em] text-[var(--text)]">{FULL_NAME}</h1>
+                <h1 className="font-display text-[1.08rem] font-normal text-[var(--text)]">{FULL_NAME}</h1>
                 {/* Only when the roles fit beside the name; alone on a line it
                     is a stray mark. */}
                 <span aria-hidden="true" className="hidden text-[var(--line)] sm:inline">/</span>
                 <p>{ROLE_LINE}</p>
               </div>
 
-              <p className="fade-in-block [animation-delay:400ms] mt-6 max-w-[15em] text-balance font-display text-[clamp(1.6rem,3.7vw,2.9rem)] font-light leading-[1.08] tracking-[-0.045em] text-[var(--text)]">
+              <p className="fade-in-block [animation-delay:400ms] mt-6 max-w-[15em] text-balance font-display text-[clamp(1.6rem,3.7vw,2.9rem)] font-light leading-[1.08] tracking-[-0.02em] text-[var(--text)]">
                 {STATEMENT}
               </p>
 
