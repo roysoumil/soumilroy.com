@@ -12,7 +12,7 @@ const WORK: WorkItem[] = [
       "Helps medical-device companies keep up with regulations and safety data once their products are out in the world.",
     highlights: [
       "The Azure side: logins, secrets, deploys and monitoring",
-      "AI agents that do real work inside the product",
+      "Built core features like Risk Mapping, SmartViz and Product Search",
       "Groundwork for SOC 2, GDPR and ISO 27001",
       "Tracing and metrics across the Go, Python and AI services",
       "Docker deploys, CI and end-to-end tests in Playwright",
