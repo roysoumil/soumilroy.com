@@ -145,56 +145,10 @@ export default function Home() {
     <main className="relative font-sans">
       <HeroSection />
 
-      <section id="about" className="relative px-6 py-12 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
-        <div aria-hidden="true" className="section-bg is-strata" />
-        <div className="fade-in-block [animation-delay:1000ms] relative mx-auto grid max-w-7xl gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
-          <div>
-            <h2 className="text-balance font-display text-[clamp(1.4rem,2.6vw,1.8rem)] font-normal tracking-[-0.034em] text-[var(--text)]">
-              About
-            </h2>
-            <p className="mt-5 max-w-[58ch] text-pretty text-[clamp(1rem,1.6vw,1.125rem)] leading-[1.65] text-[var(--text-2)]">
-              I&apos;ve been building software for nine years, and I usually end up owning the whole thing: the
-              design, the code, the deploy, and keeping it running afterwards. Most of my work is in Go, Python and
-              JavaScript, on Azure. The part I enjoy most is making things that keep working as the data, the traffic
-              and the team grow.
-            </p>
-          </div>
-
-          <dl className="self-end text-sm">
-            {ABOUT_FACTS.map(([label, value]) => (
-              <div
-                key={label}
-                className="flex items-baseline justify-between gap-6 border-t border-[var(--line)] py-3 last:border-b"
-              >
-                <dt className="shrink-0 text-[var(--text-3)]">{label}</dt>
-                <dd className="text-right text-[var(--text)]">{value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      <section id="services" className="relative px-6 py-12 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
-        <div aria-hidden="true" className="section-bg is-columns" />
-        <div className="relative mx-auto max-w-7xl">
-          <h2 className="mb-8 text-balance font-display text-[clamp(1.4rem,2.6vw,1.8rem)] font-normal tracking-[-0.034em] text-[var(--text)]">
-            What I can help with
-          </h2>
-          <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-            {SERVICES.map((service) => (
-              <li key={service.title} className="border-t border-[var(--line)] pt-5">
-                <h3 className="font-display text-[1.04rem] leading-tight tracking-[-0.02em] text-[var(--text)]">{service.title}</h3>
-                <p className="mt-2.5 text-pretty text-[0.95rem] leading-[1.6] text-[var(--text-2)]">{service.body}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
       <section id="work" className="relative px-6 py-12 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
         <div aria-hidden="true" className="section-bg is-dots" />
         <div className="relative mx-auto max-w-7xl">
-          <header className="fade-in-block [animation-delay:200ms] mb-10 flex items-baseline justify-between gap-4">
+          <header className="fade-in-block [animation-delay:1000ms] mb-10 flex items-baseline justify-between gap-4">
             <h2 className="text-balance font-display text-[clamp(1.4rem,2.6vw,1.8rem)] font-normal tracking-[-0.034em] text-[var(--text)]">
               Recent work
             </h2>
@@ -229,7 +183,7 @@ export default function Home() {
 
           {RECOMMENDATIONS.slice(0, 1).map((rec) => (
             <figure key={rec.name} className="max-w-[58rem]">
-              <blockquote className="text-pretty font-display text-[clamp(1.05rem,2.1vw,1.5rem)] font-light leading-[1.4] tracking-[-0.022em] text-[var(--text)]">
+              <blockquote className="text-pretty font-sans text-[clamp(1.05rem,2.1vw,1.5rem)] font-light leading-[1.4] tracking-[-0.022em] text-[var(--text)]">
                 “{rec.quote}”
               </blockquote>
               <figcaption className="mt-5 text-sm text-[var(--text-2)]">
@@ -251,6 +205,35 @@ export default function Home() {
               </figure>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section id="about" className="relative px-6 py-12 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
+        <div aria-hidden="true" className="section-bg is-strata" />
+        <div className="fade-in-block [animation-delay:200ms] relative mx-auto grid max-w-7xl gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+          <div>
+            <h2 className="text-balance font-display text-[clamp(1.4rem,2.6vw,1.8rem)] font-normal tracking-[-0.034em] text-[var(--text)]">
+              About
+            </h2>
+            <p className="mt-5 max-w-[58ch] text-pretty text-[clamp(1rem,1.6vw,1.125rem)] leading-[1.65] text-[var(--text-2)]">
+              I&apos;ve been building software for nine years, and I usually end up owning the whole thing: the
+              design, the code, the deploy, and keeping it running afterwards. Most of my work is in Go, Python and
+              JavaScript, on Azure. The part I enjoy most is making things that keep working as the data, the traffic
+              and the team grow.
+            </p>
+          </div>
+
+          <dl className="self-end text-sm">
+            {ABOUT_FACTS.map(([label, value]) => (
+              <div
+                key={label}
+                className="flex items-baseline justify-between gap-6 border-t border-[var(--line)] py-3 last:border-b"
+              >
+                <dt className="shrink-0 text-[var(--text-3)]">{label}</dt>
+                <dd className="text-right text-[var(--text)]">{value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
@@ -277,6 +260,23 @@ export default function Home() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section id="services" className="relative px-6 py-12 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
+        <div aria-hidden="true" className="section-bg is-columns" />
+        <div className="relative mx-auto max-w-7xl">
+          <h2 className="mb-8 text-balance font-display text-[clamp(1.4rem,2.6vw,1.8rem)] font-normal tracking-[-0.034em] text-[var(--text)]">
+            What I can help with
+          </h2>
+          <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+            {SERVICES.map((service) => (
+              <li key={service.title} className="border-t border-[var(--line)] pt-5">
+                <h3 className="font-display text-[1.04rem] leading-tight tracking-[-0.02em] text-[var(--text)]">{service.title}</h3>
+                <p className="mt-2.5 text-pretty text-[0.95rem] leading-[1.6] text-[var(--text-2)]">{service.body}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

@@ -11,7 +11,7 @@ const FULL_NAME = "Soumil Roy";
 
 const ROLE_LINE = "Software engineer";
 
-const STATEMENT = "I build web products end to end, from the screens people use to the servers that keep them running.";
+const STATEMENT = "I build web products end to end.";
 
 const TIME_FORMATTER = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Asia/Kolkata",
