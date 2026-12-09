@@ -9,9 +9,9 @@ import useCopyEmail, { EMAIL } from "./useCopyEmail";
 
 const FULL_NAME = "Soumil Roy";
 
-const ROLE_LINE = "Software engineer, full stack, infrastructure and AI";
+const ROLE_LINE = "Software engineer";
 
-const STATEMENT = "I build software across the whole stack, from the interface to the platform under it.";
+const STATEMENT = "I build web products end to end, from the screens people use to the servers that keep them running.";
 
 const TIME_FORMATTER = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Asia/Kolkata",
@@ -48,7 +48,7 @@ function StatusCard() {
     <div id="contact" className="fade-in-block [animation-delay:650ms] mt-8 flex flex-col gap-4">
       <div>
         <p className="text-balance font-display text-[clamp(1.05rem,1.4vw,1.25rem)] font-light leading-tight tracking-[-0.03em] text-[var(--text)]">
-          Open to freelance and consulting work.
+          Taking on freelance and consulting work.
         </p>
         <p className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-[var(--text-3)]">
           <span role="status" aria-label={isOffline ? "Offline" : "Available"} className="relative flex size-2">

@@ -9,13 +9,13 @@ const WORK: WorkItem[] = [
   {
     title: "empowerreg.ai",
     description:
-      "Regulatory intelligence platform for medical-device post-market surveillance.",
+      "Helps medical-device companies keep up with regulations and safety data once their products are out in the world.",
     highlights: [
-      "Azure enterprise systems: identity, secrets, deployments and monitoring",
-      "AI agents built into the product",
-      "Compliance work for SOC 2, GDPR and ISO 27001",
-      "OpenTelemetry tracing and metrics across the Go, Python and AI services",
-      "Docker-based deploys, CI pipelines and Playwright end-to-end suites",
+      "The Azure side: logins, secrets, deploys and monitoring",
+      "AI agents that do real work inside the product",
+      "Groundwork for SOC 2, GDPR and ISO 27001",
+      "Tracing and metrics across the Go, Python and AI services",
+      "Docker deploys, CI and end-to-end tests in Playwright",
     ],
     layers: ["Interface", "AI", "Services", "Data", "Platform"],
     tags: ["react", "go", "python", "mysql", "azure"],
@@ -26,10 +26,10 @@ const WORK: WorkItem[] = [
   {
     title: "vedicmaths.ai",
     description:
-      "Learning platform for Vedic mathematics, built for the Vedic Maths Forum, India: a client I first worked with in 2020, back for a second product.",
+      "A place to learn Vedic maths, made for the Vedic Maths Forum in India. I first worked with them in 2020, and they came back for this one.",
     highlights: [
-      "An AI tutor: a Llama-based chat agent that teaches the concepts to students",
-      "The sixteen sutras and thirty practice topics",
+      "An AI tutor, built on Llama, that walks students through the ideas",
+      "All sixteen sutras and thirty practice topics",
       "Timed drills and a leaderboard",
     ],
     layers: ["Interface", "AI", "Data"],
@@ -73,29 +73,29 @@ const RECOMMENDATIONS: { quote: string; name: string; role: string }[] = [
 // the page rather than at a generic service name.
 const SERVICES: { title: string; body: string }[] = [
   {
-    title: "SaaS and web applications",
-    body: "Full builds from first design to production, across the React front end, the API and the data behind it.",
+    title: "Web apps and SaaS",
+    body: "The whole thing, from the first sketch to launch day: the front end, the API and the database.",
   },
   {
     title: "AI features",
-    body: "Chat tutors, assistants and agents built into a real product, on OpenAI or open models such as Llama.",
+    body: "Chatbots, tutors and agents that live inside your product, on OpenAI or open models like Llama.",
   },
   {
-    title: "Cloud platform",
-    body: "Azure infrastructure, Docker deploys, CI pipelines, monitoring, and the groundwork for SOC 2, GDPR and ISO 27001.",
+    title: "Cloud and DevOps",
+    body: "Azure setup, Docker deploys, CI and monitoring, plus getting ready for SOC 2, GDPR or ISO 27001.",
   },
   {
-    title: "Interface and design systems",
-    body: "Component libraries and product interfaces built alongside designers, tested and documented.",
+    title: "Design systems",
+    body: "Component libraries built with your designers, tested and documented so the team can use them.",
   },
 ];
 
 // The About paragraph at a glance, for a reader who scans first.
 const ABOUT_FACTS: [label: string, value: string][] = [
-  ["Experience", "Nine years"],
-  ["Based in", "India, working with teams anywhere"],
-  ["Works in", "Go, Python and JavaScript"],
-  ["Right now", "Full stack at empowerreg.ai"],
+  ["Building software for", "9 years"],
+  ["Based in", "India, working remotely"],
+  ["Mostly writing", "Go, Python, JavaScript"],
+  ["Currently at", "empowerreg.ai"],
 ];
 
 // From the LinkedIn experience section. `years` is optional so an entry
@@ -105,35 +105,35 @@ const EARLIER: { years?: string; name: string; role: string; summary: string }[]
     years: "2023",
     name: "Tarmak AI",
     role: "Project",
-    summary: "An AI podcast product, built with React and PostgreSQL.",
+    summary: "An AI podcast product. React and PostgreSQL.",
   },
   {
     years: "2022",
     name: "Sgnal",
     role: "Senior front end engineer, six-month contract",
     summary:
-      "Product Explorer, Collections and Supply dashboards for the main product launch, in React and Remix, with Chart.js visualisations of Web3 data.",
+      "Built the main dashboards for their product launch in React and Remix, with charts of Web3 data.",
   },
   {
     years: "2021 — 22",
     name: "SKOOT",
     role: "Front end developer",
     summary:
-      "Design system in React and Tailwind built with the product designers, a component test suite wired into CI, and 3DS card payments through Checkout.com.",
+      "Built the design system with their designers in React and Tailwind, added component tests to CI, and set up card payments through Checkout.com.",
   },
   {
     years: "2020 — 21",
     name: "Vedic Maths Forum India",
     role: "Full stack engineer",
     summary:
-      "CRM in React, TypeScript and NestJS that ran the sales team's leads across landing pages, social networks and chatbots. Also hired and mentored junior developers.",
+      "Built the CRM their sales team used to track leads from landing pages, social media and chatbots. Also hired and mentored junior developers.",
   },
   {
     years: "2018 — 20",
     name: "ResuGo",
     role: "Full stack developer, freelance",
     summary:
-      "Designed and built a resume builder for lawyers that reached 3,000+ sign-ups, on a Nuxt front end with a Fastify and MongoDB back end.",
+      "Designed and built a resume builder for lawyers. It got 3,000+ sign-ups.",
   },
 ];
 
@@ -153,10 +153,10 @@ export default function Home() {
               About
             </h2>
             <p className="mt-5 max-w-[58ch] text-pretty text-[clamp(1rem,1.6vw,1.125rem)] leading-[1.65] text-[var(--text-2)]">
-              For nine years I have been building and owning end-to-end systems, from the first design through to
-              production. I work mainly in Go, Python and JavaScript, and I design, deploy and operate cloud-native
-              systems on Azure. I like the scaling problems most: systems that have to keep working as the data, the
-              traffic and the team all grow.
+              I&apos;ve been building software for nine years, and I usually end up owning the whole thing: the
+              design, the code, the deploy, and keeping it running afterwards. Most of my work is in Go, Python and
+              JavaScript, on Azure. The part I enjoy most is making things that keep working as the data, the traffic
+              and the team grow.
             </p>
           </div>
 
@@ -196,7 +196,7 @@ export default function Home() {
         <div className="relative mx-auto max-w-7xl">
           <header className="fade-in-block [animation-delay:200ms] mb-10 flex items-baseline justify-between gap-4">
             <h2 className="text-balance font-display text-[clamp(1.4rem,2.6vw,1.8rem)] font-normal tracking-[-0.034em] text-[var(--text)]">
-              Selected work
+              Recent work
             </h2>
             <span className="font-mono text-[12px] lowercase tabular-nums text-[var(--text-3)]">
               {WORK.length.toString().padStart(2, "0")} live
@@ -215,7 +215,7 @@ export default function Home() {
         <div className="relative mx-auto max-w-7xl">
           <header className="mb-10 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
             <h2 className="text-balance font-display text-[clamp(1.4rem,2.6vw,1.8rem)] font-normal tracking-[-0.034em] text-[var(--text)]">
-              Recommendations
+              What people say
             </h2>
             <a
               href="https://www.linkedin.com/in/soumilroy/details/recommendations/"
@@ -223,7 +223,7 @@ export default function Home() {
               rel="noopener noreferrer"
               className="shrink-0 rounded-sm text-[13px] text-[var(--text-2)] underline decoration-[var(--line)] decoration-1 underline-offset-[3px] transition-colors hover:text-[var(--accent)] hover:decoration-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)] focus-visible:ring-offset-[3px] focus-visible:ring-offset-[var(--bg)]"
             >
-              All nine on LinkedIn
+              Read all nine on LinkedIn
             </a>
           </header>
 

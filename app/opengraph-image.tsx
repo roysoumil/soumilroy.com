@@ -3,7 +3,7 @@ import { ImageResponse } from "next/og";
 export const runtime = "edge";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "Soumil Roy — Distributed systems & backend infrastructure";
+export const alt = "Soumil Roy, software engineer. I build web products end to end.";
 
 export default function Image() {
   return new ImageResponse(
@@ -68,7 +68,7 @@ export default function Image() {
               display: "flex",
             }}
           >
-            online
+            open to freelance work
           </span>
         </div>
 
@@ -95,7 +95,7 @@ export default function Image() {
             display: "flex",
           }}
         >
-          Distributed systems · Backend infrastructure
+          Software engineer. I build web products end to end.
         </div>
 
         <div

@@ -24,7 +24,7 @@ export default function SiteFooter() {
           Have something to build?
         </h2>
         <p className="mt-4 max-w-[46ch] text-pretty text-[clamp(1rem,1.6vw,1.125rem)] leading-[1.65] text-[var(--text-2)]">
-          I am open to freelance and consulting work. Tell me what you are making and where it is stuck.
+          I&apos;m taking on freelance and consulting work. Tell me what you&apos;re making and where you&apos;re stuck.
         </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-2.5">
