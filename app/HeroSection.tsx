@@ -1,17 +1,17 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { HiOutlineMail } from "react-icons/hi";
+import { HiOutlineCalendar, HiOutlineMail } from "react-icons/hi";
 import { SiGithub } from "react-icons/si";
 import { FaLinkedin } from "react-icons/fa";
 import StackScene from "./StackScene";
-import useCopyEmail, { EMAIL } from "./useCopyEmail";
+import useCopyEmail, { BOOKING_URL, EMAIL } from "./useCopyEmail";
 
 const FULL_NAME = "Soumil Roy";
 
-const ROLE_LINE = "Software engineer, full stack, infrastructure and AI";
+const ROLE_LINE = "Software engineer";
 
-const STATEMENT = "I build software across the whole stack, from the interface to the platform under it.";
+const STATEMENT = "I build web products end to end.";
 
 const TIME_FORMATTER = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Asia/Kolkata",
@@ -47,11 +47,11 @@ function StatusCard() {
   return (
     <div id="contact" className="fade-in-block [animation-delay:650ms] mt-8 flex flex-col gap-4">
       <div>
-        <p className="text-balance font-display text-[clamp(1.05rem,1.4vw,1.25rem)] font-light leading-tight tracking-[-0.03em] text-[var(--text)]">
-          Open to freelance and consulting work.
+        <p className="text-balance font-display text-[clamp(1.05rem,1.4vw,1.25rem)] font-light leading-tight text-[var(--text)]">
+          Taking on freelance and consulting work.
         </p>
-        <p className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-[var(--text-3)]">
-          <span role="status" aria-label={isOffline ? "Offline" : "Available"} className="relative flex size-2">
+        <p className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm font-medium text-[var(--text-3)]">
+          <span role="status" aria-label={isOffline ? "Night time in India" : "Online now"} className="relative flex size-2">
             {!isOffline && (
               <span aria-hidden="true" className="absolute inline-flex size-full animate-ping rounded-full bg-[var(--status)] opacity-60" />
             )}
@@ -60,17 +60,27 @@ function StatusCard() {
               className={`relative inline-flex size-2 rounded-full ${isOffline ? "bg-[var(--text-3)]" : "bg-[var(--status)]"}`}
             />
           </span>
-          {isOffline ? "Offline, back at 09:00 IST" : "Online now"}
-          <span className="font-mono text-[12px] tabular-nums">{time ? `${time} IST` : "~/now"}</span>
+          {isOffline ? "Night time in India" : "Online now"}
+          <span className="font-mono text-[12px] font-normal tabular-nums">{time ? `${time} IST` : "~/now"}</span>
         </p>
       </div>
 
       <div className="flex flex-wrap items-center gap-2.5">
+        <a
+          href={BOOKING_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex h-10 w-full items-center justify-center gap-2.5 rounded-md bg-[var(--accent)] px-4 text-sm font-medium text-[var(--bg)] transition-colors hover:bg-[var(--accent-hi)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)] sm:w-auto"
+        >
+          <HiOutlineCalendar aria-hidden="true" className="size-4 shrink-0" />
+          Book a 30-min call
+          <span className="sr-only"> (opens in a new tab)</span>
+        </a>
         <button
           type="button"
           onClick={copyEmail}
           aria-label={copied ? "Email copied to clipboard" : "Copy email address"}
-          className="flex h-10 w-full items-center justify-center gap-2.5 rounded-md bg-[var(--accent)] px-4 text-sm font-medium text-[var(--bg)] transition-colors hover:bg-[var(--accent-hi)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)] sm:w-auto"
+          className="flex h-10 items-center justify-center gap-2.5 rounded-md border border-[var(--line)] px-4 text-sm text-[var(--text)] transition-colors hover:border-[var(--accent-ring)] hover:text-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]"
         >
           <HiOutlineMail aria-hidden="true" className="size-4 shrink-0" />
           {/* Fixed width so the button does not jump when the label swaps. */}
@@ -97,6 +107,8 @@ function StatusCard() {
           <FaLinkedin aria-hidden="true" className="size-4" />
         </a>
       </div>
+
+      <p className="text-[13px] font-medium text-[var(--text-3)]">I reply to every message.</p>
     </div>
   );
 }
@@ -214,14 +226,14 @@ export default function HeroSection() {
               {/* The name stays the page's h1 (it is what people search
                   for) even though the statement below is set larger. */}
               <div className="fade-in-block [animation-delay:150ms] flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[0.95rem] text-[var(--text-2)]">
-                <h1 className="font-display text-[1.08rem] font-normal tracking-[-0.02em] text-[var(--text)]">{FULL_NAME}</h1>
+                <h1 className="font-display text-[1.08rem] font-normal text-[var(--text)]">{FULL_NAME}</h1>
                 {/* Only when the roles fit beside the name; alone on a line it
                     is a stray mark. */}
                 <span aria-hidden="true" className="hidden text-[var(--line)] sm:inline">/</span>
                 <p>{ROLE_LINE}</p>
               </div>
 
-              <p className="fade-in-block [animation-delay:400ms] mt-6 max-w-[15em] text-balance font-display text-[clamp(1.6rem,3.7vw,2.9rem)] font-light leading-[1.08] tracking-[-0.045em] text-[var(--text)]">
+              <p className="fade-in-block [animation-delay:400ms] mt-6 max-w-[15em] text-balance font-display text-[clamp(1.6rem,3.7vw,2.9rem)] font-light leading-[1.08] tracking-[-0.02em] text-[var(--text)]">
                 {STATEMENT}
               </p>
 

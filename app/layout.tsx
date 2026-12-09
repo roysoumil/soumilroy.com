@@ -22,7 +22,7 @@ const siteUrl = "https://soumilroy.com";
 
 const siteTitle = "Soumil Roy — Software Engineer";
 const siteDescription =
-  "Software engineer building across the whole stack, from the interface to the platform under it. Full stack, infrastructure and AI. Open to freelance and consulting.";
+  "I'm a software engineer who builds web products end to end, from the screens people use to the servers behind them. Taking on freelance and consulting work.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

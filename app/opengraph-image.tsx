@@ -1,11 +1,17 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
-export const runtime = "edge";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "Soumil Roy — Distributed systems & backend infrastructure";
+export const alt = "Soumil Roy, software engineer. I build web products end to end.";
 
-export default function Image() {
+// Satori cannot read the woff2 files next/font serves, so the share card
+// ships its own static TTF cuts of Spline Sans Mono, matching the site.
+const font = (file: string) => readFile(join(process.cwd(), "app/fonts", file));
+
+export default async function Image() {
+  const [regular, light] = await Promise.all([font("SplineSansMono-400.ttf"), font("SplineSansMono-300.ttf")]);
   return new ImageResponse(
     (
       <div
@@ -19,6 +25,7 @@ export default function Image() {
           padding: "80px",
           position: "relative",
           color: "#1a1c1a",
+          fontFamily: "Spline Sans Mono",
         }}
       >
         <div
@@ -68,7 +75,7 @@ export default function Image() {
               display: "flex",
             }}
           >
-            online
+            open to freelance work
           </span>
         </div>
 
@@ -76,7 +83,7 @@ export default function Image() {
           style={{
             fontSize: 132,
             fontWeight: 400,
-            letterSpacing: "-6px",
+            letterSpacing: "-3px",
             lineHeight: 1,
             color: "#1a1c1a",
             position: "relative",
@@ -89,13 +96,14 @@ export default function Image() {
         <div
           style={{
             marginTop: 32,
-            fontSize: 38,
+            fontSize: 32,
+            fontWeight: 300,
             color: "#5a5f5a",
             position: "relative",
             display: "flex",
           }}
         >
-          Distributed systems · Backend infrastructure
+          Software engineer. I build web products end to end.
         </div>
 
         <div
@@ -112,6 +120,12 @@ export default function Image() {
         </div>
       </div>
     ),
-    { ...size },
+    {
+      ...size,
+      fonts: [
+        { name: "Spline Sans Mono", data: regular, weight: 400, style: "normal" },
+        { name: "Spline Sans Mono", data: light, weight: 300, style: "normal" },
+      ],
+    },
   );
 }

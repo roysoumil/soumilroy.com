@@ -19,57 +19,43 @@ export type WorkItem = {
   shot: StaticImageData;
 };
 
-// A small copy of the hero stack with the project's layers lit. Drawn by the
+// A small copy of the hero stack with the project's layers lit, sized to
+// sit beside the tags rather than under them. Drawn by the
 // .mini-* rules in globals.css; it fans open when the card is hovered.
 function MiniStack({ layers }: { layers: string[] }) {
-  const lit = LAYER_NAMES.filter((name) => layers.includes(name));
-  const caption = lit.length === LAYER_NAMES.length ? "Every layer of the stack" : lit.join(", ");
-
   return (
-    <div className="flex items-center gap-4">
-      <div className="mini-stack" aria-hidden="true">
-        <div className="mini-stage">
-          {LAYER_NAMES.map((name, idx) => (
-            <span
-              key={name}
-              className={`mini-plate ${layers.includes(name) ? "is-lit" : ""}`}
-              style={{ "--level": LAYER_NAMES.length - 1 - idx } as CSSProperties}
-            />
-          ))}
-        </div>
+    <div className="mini-stack" aria-hidden="true">
+      <div className="mini-stage">
+        {LAYER_NAMES.map((name, idx) => (
+          <span
+            key={name}
+            className={`mini-plate ${layers.includes(name) ? "is-lit" : ""}`}
+            style={{ "--level": LAYER_NAMES.length - 1 - idx } as CSSProperties}
+          />
+        ))}
       </div>
-      <p className="text-[13px] leading-snug text-[var(--text-3)]">
-        <span className="sr-only">Covers: </span>
-        {caption}
-      </p>
     </div>
   );
 }
 
 export default function WorkCard({ item, index }: { item: WorkItem; index: number }) {
   return (
-    <a
-      href={item.url}
-      target="_blank"
-      rel="noopener noreferrer"
+    // The card itself is not a link: only the "Visit site" button below
+    // opens the project, so text can be selected and the slider swiped
+    // without setting off a navigation.
+    <article
       onMouseMove={trackCursor}
       style={{ animationDelay: `${550 + index * 250}ms` }}
-      className="fade-in-block border-light group relative block rounded-lg border border-[var(--line)] bg-[var(--surface)] p-6 shadow-[var(--card-shadow)] transition-colors duration-200 focus-visible:border-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)] sm:p-8 lg:p-10"
+      className="fade-in-block border-light group relative rounded-lg border border-[var(--line)] bg-[var(--surface)] p-6 shadow-[var(--card-shadow)] sm:p-8 lg:p-10"
     >
       <div className="flex items-baseline justify-between gap-4">
-        <h3 className="font-display text-[clamp(1.3rem,2.4vw,1.7rem)] font-normal leading-tight tracking-[-0.034em] text-[var(--text)] transition-colors group-hover:text-[var(--accent)]">
+        <h3 className="font-display text-[clamp(1.3rem,2.4vw,1.7rem)] font-normal leading-tight text-[var(--text)]">
           {item.title}
         </h3>
-        <span className="flex shrink-0 items-center gap-2.5 font-mono text-[12px] lowercase tabular-nums text-[var(--text-3)]">
-          {item.year}
-          <HiOutlineExternalLink
-            aria-hidden="true"
-            className="size-4 transition-colors group-hover:text-[var(--accent)]"
-          />
-        </span>
+        <span className="shrink-0 font-mono text-[12px] lowercase tabular-nums text-[var(--text-3)]">{item.year}</span>
       </div>
 
-      <div className="mt-4 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,46%)] lg:items-center lg:gap-14">
+      <div className="mt-4 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,46%)] lg:items-start lg:gap-14">
         <div>
           <p className="max-w-[58ch] text-pretty text-[1.05rem] leading-[1.6] text-[var(--text-2)]">{item.description}</p>
 
@@ -82,17 +68,27 @@ export default function WorkCard({ item, index }: { item: WorkItem; index: numbe
             ))}
           </ul>
 
-          <ul className="mt-6 flex flex-wrap gap-2 font-mono text-[12px] lowercase text-[var(--text-2)]">
-            {item.tags.map((tag) => (
-              <li key={tag} className="rounded-full border border-[var(--line)] px-2.5 py-0.5">
-                {tag}
-              </li>
-            ))}
-          </ul>
-
-          <div className="mt-6">
+          <div className="mt-6 flex items-center gap-4">
             <MiniStack layers={item.layers} />
+            <ul className="flex min-w-0 flex-wrap gap-2 font-mono text-[12px] lowercase text-[var(--text-2)]">
+              {item.tags.map((tag) => (
+                <li key={tag} className="rounded-full border border-[var(--line)] px-2.5 py-0.5">
+                  {tag}
+                </li>
+              ))}
+            </ul>
           </div>
+
+          <a
+            href={item.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-7 inline-flex h-9 items-center gap-2 rounded-md border border-[var(--line)] px-3.5 text-[13px] font-medium text-[var(--text)] transition-colors hover:border-[var(--accent-ring)] hover:text-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)]"
+          >
+            Visit site
+            <span className="sr-only">: {item.title} (opens in a new tab)</span>
+            <HiOutlineExternalLink aria-hidden="true" className="size-3.5" />
+          </a>
         </div>
 
         {/* The product in a browser frame, turned away in 3D; it swings round
@@ -114,6 +110,6 @@ export default function WorkCard({ item, index }: { item: WorkItem; index: numbe
           </figure>
         </div>
       </div>
-    </a>
+    </article>
   );
 }
