@@ -71,16 +71,13 @@ export default function WorkSlider({ items }: { items: WorkItem[] }) {
 
   return (
     <div role="region" aria-roledescription="carousel" aria-labelledby="work-heading">
-      <header className="fade-in-block [animation-delay:1000ms] mb-10 flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
-        <div>
-          <h2
-            id="work-heading"
-            className="text-balance font-display text-[clamp(1.4rem,2.6vw,1.8rem)] font-normal text-[var(--text)]"
-          >
-            Recent work
-          </h2>
-          <p className="mt-2 font-mono text-[12px] lowercase text-[var(--text-3)]">live sites, open in a new tab</p>
-        </div>
+      <header className="fade-in-block [animation-delay:1000ms] mb-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
+        <h2
+          id="work-heading"
+          className="text-balance font-display text-[clamp(1.4rem,2.6vw,1.8rem)] font-normal text-[var(--text)]"
+        >
+          Recent work
+        </h2>
 
         {count > 1 && (
           <div className="flex items-center gap-2.5">
