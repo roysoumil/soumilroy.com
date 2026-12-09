@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { HiOutlineMail, HiX } from "react-icons/hi";
-import useCopyEmail, { EMAIL } from "./useCopyEmail";
+import { HiOutlineCalendar, HiOutlineMail, HiX } from "react-icons/hi";
+import useCopyEmail, { BOOKING_URL, EMAIL } from "./useCopyEmail";
 
-// A small bar that keeps the email one click away between the page's two
-// fixed contact points: it shows once the hero's contact block (#contact) has
-// scrolled off the top, and steps aside when the footer (#footer) comes into view.
+// A small bar that keeps the email and the booking link one click away
+// between the page's two fixed contact points: it shows once the hero's
+// contact block (#contact) has scrolled off the top, and steps aside when the
+// footer (#footer) comes into view.
 export default function ContactDock() {
   const [past, setPast] = useState(false);
   const [atFooter, setAtFooter] = useState(false);
@@ -48,6 +49,18 @@ export default function ContactDock() {
           <HiOutlineMail aria-hidden="true" className="size-4 shrink-0" />
           <span className="min-w-[15ch] text-left font-mono text-[13px] font-medium">{copied ? "Copied" : EMAIL}</span>
         </button>
+        {/* Icon-only so the bar stays compact; the tooltip and label say
+            what it does. */}
+        <a
+          href={BOOKING_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Book a 30-min call"
+          aria-label="Book a 30-min call (opens in a new tab)"
+          className="grid size-9 place-items-center rounded-full bg-[var(--accent-wash)] text-[var(--accent)] transition-colors hover:bg-[var(--accent)] hover:text-[var(--bg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)]"
+        >
+          <HiOutlineCalendar aria-hidden="true" className="size-4" />
+        </a>
         <button
           type="button"
           onClick={() => setDismissed(true)}
