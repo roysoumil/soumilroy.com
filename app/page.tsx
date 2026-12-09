@@ -11,7 +11,7 @@ const WORK: WorkItem[] = [
     description:
       "Helps medical-device companies keep up with regulations and safety data once their products are out in the world.",
     highlights: [
-      "The Azure side: logins, secrets, deploys and monitoring",
+      "Built and run the Azure platform: identity, secrets, deployments and monitoring",
       "Built core features like Risk Mapping, SmartViz and Product Search",
       "Groundwork for SOC 2, GDPR and ISO 27001",
       "Tracing and metrics across the Go, Python and AI services",
