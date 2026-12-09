@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type FocusEvent } from "react";
 import { HiOutlineArrowLeft, HiOutlineArrowRight } from "react-icons/hi";
 import WorkCard, { type WorkItem } from "./WorkCard";
 
@@ -63,6 +63,15 @@ export default function WorkSlider({ items }: { items: WorkItem[] }) {
     track.scrollTo({ left: target.offsetLeft - slides[0].offsetLeft, behavior: reduceMotion ? "auto" : "smooth" });
   };
 
+  // Tabbing to a button in the peeking card would leave it half hidden under
+  // the fade (the browser counts it as already in view), so focus moves the
+  // track to that card.
+  const onFocus = (e: FocusEvent<HTMLDivElement>) => {
+    const slides = Array.from(e.currentTarget.children);
+    const index = slides.findIndex((slide) => slide.contains(e.target));
+    if (index >= 0 && index !== active) goTo(index);
+  };
+
   // Fade the track's edge only on a side with more to scroll, so the peeking
   // card trails off instead of ending in a hard cut, and the card in view is
   // never faded.
@@ -111,6 +120,7 @@ export default function WorkSlider({ items }: { items: WorkItem[] }) {
           would otherwise clip. */}
       <div
         ref={trackRef}
+        onFocus={onFocus}
         style={count > 1 ? { maskImage: mask, WebkitMaskImage: mask } : undefined}
         className="no-scrollbar -m-2 flex snap-x snap-mandatory scroll-px-2 gap-5 overflow-x-auto overscroll-x-contain p-2 sm:gap-6"
       >

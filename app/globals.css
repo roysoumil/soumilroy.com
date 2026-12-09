@@ -130,7 +130,7 @@ body {
   }
 }
 
-.border-light:focus-visible::before {
+.border-light:has(:focus-visible)::before {
   opacity: 1;
 }
 
@@ -510,7 +510,7 @@ body {
   }
 }
 
-.group:focus-visible .mini-stack {
+.group:has(:focus-visible) .mini-stack {
   --mini-gap: 12px;
 }
 
@@ -560,7 +560,7 @@ body {
   transition: filter 420ms ease-out;
 }
 
-.group:focus-visible .shot-image {
+.group:has(:focus-visible) .shot-image {
   filter: none;
 }
 
@@ -575,7 +575,7 @@ body {
     transform: rotateY(-16deg) rotateX(5deg) scale(0.96);
   }
 
-  .group:focus-visible .shot {
+  .group:has(:focus-visible) .shot {
     transform: none;
   }
 }
